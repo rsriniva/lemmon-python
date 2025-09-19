@@ -1,0 +1,1 @@
+<!-- Technical Specification for the project -->
