@@ -48,28 +48,6 @@ chmod +x lemmon.sh
 ./lemmon.sh --help
 ```
 
-### System-wide Installation
-
-```bash
-# Install to system-wide location (requires sudo)
-sudo ./install.sh
-
-# Or install to user directory
-./install.sh
-
-# Then use from anywhere
-lemmon index /path/to/media
-lemmon query "movie name"
-```
-
-### Direct Python Module Usage
-
-```bash
-# Using Python module directly
-python3 -m lemmon.cli index /path/to/media
-python3 -m lemmon.cli query "Law and Order"
-```
-
 ## Testing
 
 Run the complete test suite using the test runner script:
