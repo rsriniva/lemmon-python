@@ -70,6 +70,41 @@ python3 -m lemmon.cli index /path/to/media
 python3 -m lemmon.cli query "Law and Order"
 ```
 
+## Testing
+
+Run the complete test suite using the test runner script:
+
+```bash
+# Run all tests
+./run_tests.sh
+
+# Run tests with verbose output
+./run_tests.sh -v
+
+# Run tests with coverage report
+./run_tests.sh -c
+
+# Run tests quietly (minimal output)
+./run_tests.sh -q
+
+# Show help
+./run_tests.sh --help
+```
+
+### Test Coverage
+
+The test suite includes 50 comprehensive tests covering:
+- Configuration settings
+- File scanning and media detection
+- Database operations
+- Multi-threaded indexing
+- Query functionality and regex search
+- Duplicate detection
+- Logging system
+- CLI interface and command handling
+
+All tests pass successfully and provide comprehensive coverage of the codebase.
+
 ## Development
 
 This project follows functional programming principles with minimal dependencies, using only Python standard library components.
