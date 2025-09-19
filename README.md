@@ -23,18 +23,51 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 ## Usage
 
+### Using the Wrapper Script (Recommended)
+
 ```bash
+# Make the script executable (first time only)
+chmod +x lemmon.sh
+
 # Index files in current directory
-lemmon index
+./lemmon.sh index
 
 # Index files in specific directory
-lemmon index /path/to/media/files
+./lemmon.sh index /path/to/media/files
 
 # Query for files using regex
-lemmon query "Law and Order"
+./lemmon.sh query "Law and Order"
+
+# Find duplicate files
+./lemmon.sh duplicates
+
+# Show database statistics
+./lemmon.sh stats
 
 # Show help
-lemmon help
+./lemmon.sh --help
+```
+
+### System-wide Installation
+
+```bash
+# Install to system-wide location (requires sudo)
+sudo ./install.sh
+
+# Or install to user directory
+./install.sh
+
+# Then use from anywhere
+lemmon index /path/to/media
+lemmon query "movie name"
+```
+
+### Direct Python Module Usage
+
+```bash
+# Using Python module directly
+python3 -m lemmon.cli index /path/to/media
+python3 -m lemmon.cli query "Law and Order"
 ```
 
 ## Development
