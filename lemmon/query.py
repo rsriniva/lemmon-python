@@ -8,14 +8,22 @@ import re
 from .database import get_connection, close_connection
 
 
-def search_files_by_regex(pattern, case_sensitive=False):
+def search_files_by_regex(pattern, case_sensitive=False, word_boundary=True):
     """Search for files using regex pattern on file names."""
     conn = get_connection()
     
     try:
+        # Add word boundaries if requested and pattern doesn't already have them
+        if word_boundary and not pattern.startswith(r'\b') and not pattern.endswith(r'\b'):
+            # Escape special regex characters in the pattern for word boundary search
+            escaped_pattern = re.escape(pattern)
+            search_pattern = r'\b' + escaped_pattern + r'\b'
+        else:
+            search_pattern = pattern
+        
         # Compile regex pattern
         flags = 0 if case_sensitive else re.IGNORECASE
-        regex = re.compile(pattern, flags)
+        regex = re.compile(search_pattern, flags)
         
         # Get all files from database
         cursor = conn.execute("SELECT file_path, file_name FROM files")

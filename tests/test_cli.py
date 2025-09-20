@@ -141,13 +141,14 @@ class TestCLI(unittest.TestCase):
         args = MagicMock()
         args.pattern = "movie"
         args.case_sensitive = False
+        args.no_word_boundary = False  # Default to word boundary enabled
         
         # Capture stdout
         with patch('builtins.print') as mock_print:
             cmd_query(args)
         
-        # Verify calls
-        mock_search.assert_called_once_with("movie", False)
+        # Verify calls - word_boundary should be True by default
+        mock_search.assert_called_once_with("movie", False, True)  # pattern, case_sensitive, word_boundary
         
         # Verify output
         mock_print.assert_any_call("Found 2 files matching 'movie':")

@@ -54,7 +54,13 @@ def cmd_query(args):
     """Handle the query command."""
     try:
         # Search for files matching the regex pattern
-        matching_files = search_files_by_regex(args.pattern, args.case_sensitive)
+        # Default to word boundary enabled unless --no-word-boundary is specified
+        word_boundary = not getattr(args, 'no_word_boundary', False)
+        matching_files = search_files_by_regex(
+            args.pattern, 
+            args.case_sensitive, 
+            word_boundary
+        )
         
         if not matching_files:
             print(f"No files found matching pattern: {args.pattern}")
@@ -143,6 +149,11 @@ def create_parser():
         '--case-sensitive', 
         action='store_true', 
         help='Make search case-sensitive'
+    )
+    query_parser.add_argument(
+        '--no-word-boundary', 
+        action='store_true', 
+        help='Disable word boundary matching (allows substring matches)'
     )
     
     # Duplicates command
